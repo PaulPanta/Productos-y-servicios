@@ -1,0 +1,8 @@
+node_modules
+dist
+.cache
+models-cache
+*.log
+test-results
+playwright-report
+.env

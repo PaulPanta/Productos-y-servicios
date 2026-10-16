@@ -1,0 +1,6 @@
+export * from "./audio-decoder.service"
+export * from "./model-loader"
+export * from "./speech.routes"
+export * from "./speech-to-text.service"
+export * from "./text-to-speech.service"
+export * from "./wav"

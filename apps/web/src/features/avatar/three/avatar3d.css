@@ -1,0 +1,39 @@
+/* ================= Avatar 3D ================= */
+.avatar-view {
+  display: flex;
+  justify-content: flex-end;
+}
+.avatar-view__tabs {
+  flex: none;
+}
+.avatar-player__stage--3d {
+  position: relative;
+}
+.avatar3d {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 400 / 460;
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--primary) 12%, transparent) 0, transparent 62%), var(--avatar-bg);
+}
+.avatar3d__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.avatar3d__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.avatar3d__progress {
+  font-variant-numeric: tabular-nums;
+}

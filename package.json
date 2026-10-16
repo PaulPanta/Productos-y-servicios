@@ -1,0 +1,26 @@
+{
+  "name": "lenguaje-senas",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter '*' dev",
+    "dev:api": "bun run --filter @senas/api dev",
+    "dev:web": "bun run --filter @senas/web dev",
+    "test": "bun run --filter '*' test",
+    "typecheck": "bun run --filter '*' typecheck",
+    "e2e": "cd apps/web && node node_modules/.bin/playwright test",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "build": "bun run --filter @senas/web build",
+    "e2e:real": "cd apps/web && REAL_E2E=1 node node_modules/.bin/playwright test",
+    "test:models": "bun run --filter @senas/api test:models",
+    "check": "bun run lint && bun run typecheck && bun run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15"
+  }
+}
