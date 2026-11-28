@@ -1,5 +1,5 @@
 import { lazy } from "react"
-import { createBrowserRouter, createMemoryRouter, type RouteObject } from "react-router-dom"
+import { createHashRouter, createMemoryRouter, type RouteObject } from "react-router-dom"
 import ConversationPage from "../pages/ConversationPage"
 import { Layout } from "./Layout"
 
@@ -22,8 +22,5 @@ export const routes: RouteObject[] = [
   },
 ]
 
-export const createAppRouter = () =>
-  createBrowserRouter(routes, {
-    basename: import.meta.env.BASE_URL,
-  })
+export const createAppRouter = () => createHashRouter(routes)
 export const createTestRouter = (initialPath = "/") => createMemoryRouter(routes, { initialEntries: [initialPath] })
