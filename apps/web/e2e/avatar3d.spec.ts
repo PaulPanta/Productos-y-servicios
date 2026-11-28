@@ -12,6 +12,7 @@ const avatar3d = (page: import("@playwright/test").Page) => page.getByTestId("av
 
 test("el avatar 3D carga el modelo VRM, renderiza y se puede cambiar a 2D", async ({ page }) => {
   await page.goto("/")
+  await page.getByRole("tab", { name: /Persona oyente/ }).click()
   await expect(page.getByRole("tab", { name: "3D" })).toHaveAttribute("aria-selected", "true")
   await expect(avatar3d(page)).toHaveAttribute("data-state", "ready", { timeout: 40_000 })
   const canvas = avatar3d(page).locator("canvas")
@@ -40,6 +41,7 @@ test("el avatar 3D carga el modelo VRM, renderiza y se puede cambiar a 2D", asyn
 test("si el modelo no carga, vuelve al avatar 2D con un aviso", async ({ page }) => {
   await page.route("**/models/avatar.vrm", (route) => route.fulfill({ status: 404, body: "" }))
   await page.goto("/")
+  await page.getByRole("tab", { name: /Persona oyente/ }).click()
   await expect(page.getByText("Avatar 3D no disponible")).toBeVisible({ timeout: 20_000 })
   await expect(page.getByText("No se pudo cargar el modelo 3D; se muestra el avatar 2D.")).toBeVisible()
   await expect(page.locator(".avatar-figure")).toBeVisible()

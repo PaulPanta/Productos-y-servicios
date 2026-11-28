@@ -40,6 +40,7 @@ test("muestra el estado del servidor y alerta cuando está apagado", async ({ pa
   await page.unroute("**/api/**")
   await mockApi(page, { offline: true })
   await page.goto("/")
+  await page.getByRole("tab", { name: /Persona oyente/ }).click()
   await expect(page.getByRole("link", { name: /Servidor sin conexión/ })).toBeVisible()
   await expect(page.getByText("No hay conexión con el servidor")).toBeVisible()
   // Aun sin servidor, el avatar traduce con el léxico local.

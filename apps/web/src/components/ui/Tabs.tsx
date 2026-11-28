@@ -18,8 +18,8 @@ interface TabsProps<T extends string> {
   readonly className?: string
 }
 
-const tabId = (prefix: string, id: string) => `${prefix}-tab-${id}`
-const panelId = (prefix: string, id: string) => `${prefix}-panel-${id}`
+export const tabId = (prefix: string, id: string) => `${prefix}-tab-${id}`
+export const panelId = (prefix: string, id: string) => `${prefix}-panel-${id}`
 
 /** Lista de pestañas accesible (flechas, Inicio/Fin). */
 export function Tabs<T extends string>({ idPrefix, items, value, onChange, label, className }: TabsProps<T>) {

@@ -24,24 +24,27 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
       })
     }
 
-    test("conversación: columnas y captura", async ({ page }) => {
+    test("conversación: deslizador entre las dos partes y captura", async ({ page }) => {
       await page.goto("/")
+      await page.getByRole("tab", { name: /Persona oyente/ }).click()
       await page.getByLabel("Mensaje en español").fill("Buenos días, ¿cómo estás?")
       await page.getByRole("button", { name: "Traducir a señas" }).click()
       await expect(page.getByTestId("avatar-current-label")).toHaveText("BUENOS-DIAS")
-      const deaf = await page.locator(".panel--deaf").boundingBox()
-      const hearing = await page.locator(".panel--hearing").boundingBox()
-      expect(deaf && hearing).toBeTruthy()
-      if (name === "desktop") {
-        // Dos columnas lado a lado.
-        expect(Math.abs(deaf!.y - hearing!.y)).toBeLessThan(4)
-        expect(hearing!.x).toBeGreaterThan(deaf!.x + deaf!.width - 1)
-      } else {
-        // Apiladas.
-        expect(hearing!.y).toBeGreaterThan(deaf!.y + deaf!.height - 1)
-      }
-      await expectNoHorizontalOverflow(page)
       await page.getByRole("button", { name: "Pausar" }).click()
+      // Una sola parte a la vez: la oyente (activa) cabe en el ancho y la sorda queda fuera de la vista.
+      const viewport = page.viewportSize()!
+      const hearing = await page.locator(".panel--hearing").boundingBox()
+      expect(hearing).toBeTruthy()
+      expect(hearing!.x).toBeGreaterThanOrEqual(0)
+      expect(hearing!.x + hearing!.width).toBeLessThanOrEqual(viewport.width + 1)
+      await expect(page.locator("#duo-panel-deaf")).toHaveAttribute("inert", "")
+      // Volver a la persona sorda con el botón.
+      await page.getByRole("tab", { name: /Persona sorda/ }).click()
+      await expect(page.locator("#duo-panel-hearing")).toHaveAttribute("inert", "")
+      await expect(page.locator(".panel--deaf")).toBeInViewport()
+      await page.getByRole("tab", { name: /Persona oyente/ }).click()
+      await expect(page.locator(".panel--hearing")).toBeInViewport()
+      await expectNoHorizontalOverflow(page)
       await fullShot(page, `conversacion-${name}.png`)
     })
   })

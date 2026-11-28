@@ -10,6 +10,7 @@ test.beforeEach(async ({ page }) => {
 
 test("texto → avatar: el subtítulo recorre glosas y letras", async ({ page }) => {
   await page.goto("/")
+  await page.getByRole("tab", { name: /Persona oyente/ }).click()
   await page.getByLabel("Mensaje en español").fill("Hola, me llamo Ana")
   await page.getByRole("button", { name: "Traducir a señas" }).click()
 
@@ -34,6 +35,7 @@ test("texto → avatar: el subtítulo recorre glosas y letras", async ({ page })
 
 test("controles del avatar: pausa, repetir y velocidad", async ({ page }) => {
   await page.goto("/")
+  await page.getByRole("tab", { name: /Persona oyente/ }).click()
   await page.getByLabel("Mensaje en español").fill("gracias")
   await page.keyboard.press("Control+Enter")
   await expect(page.getByTestId("avatar-current-label")).toHaveText("GRACIAS")
@@ -76,6 +78,7 @@ test("el interruptor de vectorización oculta y muestra el overlay", async ({ pa
 
 test("voz → texto: grabar con micrófono simulado transcribe y traduce", async ({ page }) => {
   await page.goto("/")
+  await page.getByRole("tab", { name: /Persona oyente/ }).click()
   await page.getByRole("button", { name: "Hablar", exact: true }).click()
   await expect(page.getByRole("button", { name: "Detener" })).toBeVisible()
   await page.waitForTimeout(800)

@@ -2,6 +2,7 @@ import type { CaptureFrame, HandObservation } from "@senas/shared"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { ApiRequestError, api } from "../../../lib/api"
 import { queryKeys } from "../../../lib/queryKeys"
+import { recognizeSegmentLocally } from "../utils/localRecognition"
 import { dominantHand, downsampleFrames } from "../utils/segmentation"
 import { predictLetter, vectorizeHand } from "../utils/vectorize"
 
@@ -33,7 +34,11 @@ const localFromHand = (hand: HandObservation | undefined, frames: number): Recog
 
 const isOffline = (err: unknown) => err instanceof ApiRequestError && (err.isNetwork || err.status >= 500)
 
-/** Reconoce un segmento completo (POST /signs/recognize) con respaldo local por letra. */
+/**
+ * Reconoce un segmento completo (POST /signs/recognize). Si el servidor no responde, se reconoce en el
+ * navegador con el mismo reconocedor (letras y palabras); solo si eso no es posible se clasifica la
+ * última mano como letra.
+ */
 export const useRecognizeSegment = () => {
   const qc = useQueryClient()
   return useMutation({
@@ -44,6 +49,8 @@ export const useRecognizeSegment = () => {
         return { best: res.best, candidates: res.candidates.slice(0, 4), source: "server", frames: payload.length }
       } catch (err) {
         if (!isOffline(err)) throw err
+        const local = recognizeSegmentLocally(payload)
+        if (local) return { best: local.best, candidates: local.candidates.slice(0, 4), source: "local", frames: payload.length }
         const last = [...frames].reverse().find((f) => f.hands.length > 0)
         return localFromHand(last ? dominantHand(last) : undefined, payload.length)
       }

@@ -23,12 +23,17 @@ const PHASE_LABEL = {
   holding: { text: "Mano quieta", tone: "success" },
 } as const
 
-/** Columna de la persona sorda: cámara → reconocimiento → mensaje → voz. */
-export function DeafPanel() {
+interface DeafPanelProps {
+  /** Falso cuando la otra parte de la página está a la vista: se pausa la detección para ahorrar batería y evitar señas fantasma. */
+  readonly active?: boolean
+}
+
+/** Parte de la persona sorda: cámara → reconocimiento → mensaje → voz. */
+export function DeafPanel({ active = true }: DeafPanelProps) {
   const settings = useSettings()
   const { addMessage } = useConversation()
   const camera = useCamera()
-  const tracking = useHandTracking(camera.videoRef, { enabled: camera.status === "active" })
+  const tracking = useHandTracking(camera.videoRef, { enabled: camera.status === "active" && active })
   const live = useLiveVector(tracking.store)
   const composer = useMessageComposer()
   const recognize = useRecognizeSegment()

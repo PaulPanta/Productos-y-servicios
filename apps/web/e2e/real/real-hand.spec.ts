@@ -87,6 +87,7 @@ test("voz → texto → señas con los modelos reales (TTS → STT → avatar)",
   expect(["hola", "llamo", "ana", "gracias"].filter((w) => heard.includes(w)).length).toBeGreaterThanOrEqual(2)
 
   await page.goto("/")
+  await page.getByRole("tab", { name: /Persona oyente/ }).click()
   await page.getByLabel("Mensaje en español").fill(text)
   await page.getByRole("button", { name: "Traducir a señas" }).click()
   await expect(page.getByRole("list", { name: "Secuencia de señas" })).not.toBeEmpty()
