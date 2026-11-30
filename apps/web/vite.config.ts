@@ -6,7 +6,6 @@ import { defineConfig } from "vite"
 const API_TARGET = process.env.SENAS_API_URL ?? "http://localhost:3001"
 
 export default defineConfig({
-  base: "/Productos-y-servicios/",
   plugins: [react()],
   server: {
     port: 5173,
