@@ -8,7 +8,7 @@ const API_PORT = "3001"
 const WEB_PORT = "3000"
 
 export default defineRailway(() => {
-  const repo = github("PaulPanta/Examen-java", { branch: "main", checkSuites: false })
+  const repo = github("PaulPanta/Productos-y-servicios", { branch: "main", checkSuites: false })
 
   // Muestras de calibración (samples.json) y caché de los modelos de Hugging Face.
   const apiData = volume("api-data", { region: REGION, sizeMB: 1000, allowOnlineResize: true })

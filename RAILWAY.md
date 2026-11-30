@@ -22,7 +22,7 @@ El despliegue se hace con la CLI de Railway y toda la configuración está en [.
 - El repositorio conectado a tu cuenta de GitHub en Railway.
 
 Antes del primer despliegue, revisa en [.railway/railway.ts](.railway/railway.ts):
-- `github("PaulPanta/Examen-java", ...)`: el repositorio y la rama que Railway va a desplegar.
+- `github("PaulPanta/Productos-y-servicios", ...)`: el repositorio y la rama que Railway va a desplegar.
 - `"lenguaje-senas.up.railway.app"`: el dominio de la web. Si ya está ocupado, cámbialo por otro.
 - `REGION`: la región de los servicios y del volumen.
 
